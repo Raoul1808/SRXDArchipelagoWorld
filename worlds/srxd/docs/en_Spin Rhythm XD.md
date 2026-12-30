@@ -7,4 +7,5 @@ You can configure your Spin Rhythm XD randomized run over on the [SRXD Player Op
 All songs except one are locked. Songs are gradually unlocked as you receive Items from other players.
 
 ## What is the goal of Spin Rhythm XD when randomized?
-You need to clear the full song list with the selected clear condition from the options page.
+You need to clear a certain amount of songs with the selected clear condition from the options page.
+Once you've hit your target clear count, a boss song will appear. Clear it to finish your run.

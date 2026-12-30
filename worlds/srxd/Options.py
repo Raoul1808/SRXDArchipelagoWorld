@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from Options import PerGameCommonOptions, DeathLink, OptionSet, Choice, Range
+from Options import PerGameCommonOptions, DeathLink, Choice, Range
 
 
 # class SrxdDLC(OptionSet):
@@ -10,28 +10,25 @@ from Options import PerGameCommonOptions, DeathLink, OptionSet, Choice, Range
 #     valid_keys = ["Supporter Pack", "Monstercat DLC", "Chillhop DLC"]
 
 
-class SrxdDeathLink(DeathLink):
-    """When you die, everyone who enabled death link dies. Of course, the reverse is true too.
-    This option can also be toggled in-game."""
-
-
 class SrxdClearCondition(Choice):
     """
     Sets the clear condition for a song to earn a location check.
     Regardless of setting, you need to clear the song to pass. Failing with or without No Fail on will not count.
 
-    - Default: Pass the level.
+    - None: Pass the level.
     - Specific Medal: Earn the specified medal below to pass.
-    - Accuracy Challenge: Pass a song without falling below the target accuracy defined below to pass.
     - Full Combo: Don't break combo to pass.
     - Perfect Full Combo: Get only perfect judgements to pass.
     """
     display_name = "Clear Condition"
 
-    option_default = 0
+    """None"""
+    option_none = 0
+    """Medal"""
     option_medal = 1
-    # option_accuracy = 2
+    """Full Combo"""
     option_full_combo = 2
+    """Perfect Full Combo"""
     option_perfect_full_combo = 3
 
 
@@ -51,16 +48,6 @@ class SrxdMedalRequirement(Choice):
     option_s_plus = 9
 
 
-class SrxdTargetAccuracy(Range):
-    """Sets the minimum required accuracy to earn a location check.
-    Used only with clear condition set to Accuracy."""
-    display_name = "Target Accuracy"
-
-    range_start = 0
-    range_end = 100
-    default = 80
-
-
 class SrxdGoalRequirement(Range):
     """Sets the amount of clears required to unlock access to the boss song."""
     display_name = "Clears Needed to Win"
@@ -72,9 +59,8 @@ class SrxdGoalRequirement(Range):
 
 @dataclass
 class SrxdOptions(PerGameCommonOptions):
-    death_link: SrxdDeathLink
+    death_link: DeathLink
     clear_condition: SrxdClearCondition
     medal_requirement: SrxdMedalRequirement
-    target_accuracy: SrxdTargetAccuracy
     goal_requirement: SrxdGoalRequirement
 #     enabled_dlc: SrxdDLC

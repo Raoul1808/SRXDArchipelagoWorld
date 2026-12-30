@@ -100,6 +100,8 @@
   # paintings is an array of paintings in the room. This is used for painting
   # shuffling.
   # - id:             The internal painting ID from the LINGO map.
+  # - display_name:   The name of the painting location when showed in the
+  #                   tracker. Not needed for disabled paintings.
   # - enter_only:     If true, painting shuffling will not place a warp exit on
   #                   this painting.
   # - exit_only:      If true, painting shuffling will not place a warp entrance
@@ -226,6 +228,7 @@
           - HIDDEN
     paintings:
       - id: arrows_painting
+        display_name: Overhead Painting
         exit_only: True
         orientation: south
       - id: arrows_painting2
@@ -234,7 +237,24 @@
       - id: arrows_painting3
         disable: True
         move: True
+      - id: symmetry_painting_a_starter
+        display_name: Left Near Painting
+        enter_only: True
+        orientation: west
+        move: True
+        required_door:
+          room: The Wondrous (Doorknob)
+          door: Painting Shortcut
+      - id: eyes_yellow_painting2
+        display_name: Left Far Painting
+        enter_only: True
+        orientation: west
+        move: True
+        required_door:
+          room: Outside The Agreeable
+          door: Painting Shortcut
       - id: garden_painting_tower2
+        display_name: Front Left Painting
         enter_only: True
         orientation: north
         move: True
@@ -242,20 +262,15 @@
           room: Hedge Maze
           door: Painting Shortcut
       - id: flower_painting_8
+        display_name: Front Right Painting
         enter_only: True
         orientation: north
         move: True
         required_door:
           room: Courtyard
           door: Painting Shortcut
-      - id: symmetry_painting_a_starter
-        enter_only: True
-        orientation: west
-        move: True
-        required_door:
-          room: The Wondrous (Doorknob)
-          door: Painting Shortcut
       - id: pencil_painting6
+        display_name: Right Far Painting
         enter_only: True
         orientation: east
         move: True
@@ -263,18 +278,12 @@
           room: Outside The Bold
           door: Painting Shortcut
       - id: blueman_painting_3
+        display_name: Right Near Painting
         enter_only: True
         orientation: east
         move: True
         required_door:
           room: Outside The Undeterred
-          door: Painting Shortcut
-      - id: eyes_yellow_painting2
-        enter_only: True
-        orientation: west
-        move: True
-        required_door:
-          room: Outside The Agreeable
           door: Painting Shortcut
   Hidden Room:
     entrances:
@@ -340,6 +349,7 @@
           - OPEN
     paintings:
       - id: owl_painting
+        display_name: Painting
         orientation: north
   The Seeker:
     entrances:
@@ -599,6 +609,7 @@
           - OPEN
     paintings:
       - id: maze_painting
+        display_name: Near Traveled Painting
         orientation: west
     sunwarps:
       - dots: 1
@@ -630,6 +641,7 @@
           door: Eights
     paintings:
       - id: smile_painting_6
+        display_name: Painting
         orientation: north
   Sunwarps:
     # This is a special, meta-ish room.
@@ -796,6 +808,9 @@
       Orange Tower Fourth Floor:
         - warp: True # through IRK HORN
         - door: Tower Entrance
+        - door: Tower Back Entrance
+      Lost Area:
+        door: Words Sword Door
       Amen Name Area:
         room: Lost Area
         door: Exit
@@ -968,6 +983,7 @@
         required_door:
           door: Eye Wall
       - id: smile_painting_4
+        display_name: Near Discerning Painting
         orientation: south
     sunwarps:
       - dots: 1
@@ -1068,6 +1084,7 @@
         tag: midwhite
     paintings:
       - id: west_afar
+        display_name: Painting
         orientation: south
   The Tenacious:
     entrances:
@@ -1392,6 +1409,7 @@
           - RIGHT
     paintings:
       - id: eyes_yellow_painting
+        display_name: Near Hallway Painting
         orientation: east
     sunwarps:
       - dots: 6
@@ -1451,6 +1469,7 @@
           - FIRE
     paintings:
       - id: pencil_painting7
+        display_name: Compass Room Painting
         orientation: north
   Dread Hallway:
     entrances:
@@ -1698,6 +1717,7 @@
           - GAZE
     paintings:
       - id: garden_painting_tower
+        display_name: Painting
         orientation: north
   The Fearless (First Floor):
     entrances:
@@ -1966,7 +1986,10 @@
     entrances:
       The Observant:
         warp: True
-      Eight Room: True
+      Eight Room:
+        # It is possible to get to the second floor warpless, but there are no warpless exits from the second floor,
+        # meaning that this connection is essentially always a warp for the purposes of Pilgrimage.
+        warp: True
       Eight Alcove:
         door: Eight Door
       Orange Tower Sixth Floor:
@@ -2074,6 +2097,7 @@
             panel: A
     paintings:
       - id: crown_painting
+        display_name: Near Achievement Painting
         orientation: east
   Eight Alcove:
     entrances:
@@ -2085,6 +2109,7 @@
         door: Eight Door (Outside The Initiated)
     paintings:
       - id: eight_painting2
+        display_name: Eight Alcove Painting
         orientation: north
   Eight Room:
     entrances:
@@ -2105,6 +2130,7 @@
         tag: forbid
     paintings:
       - id: eight_painting
+        display_name: Eight Room Painting
         orientation: south
         exit_only: True
         required: True
@@ -2337,8 +2363,10 @@
             panel: YELLOW
     paintings:
       - id: arrows_painting_6
+        display_name: Left Painting
         orientation: east
       - id: flower_painting_5
+        display_name: Right Painting
         orientation: south
     sunwarps:
       - dots: 2
@@ -2427,6 +2455,7 @@
           door: Eights
     paintings:
       - id: smile_painting_8
+        display_name: Hot Crusts Painting
         orientation: north
     sunwarps:
       - dots: 2
@@ -2528,10 +2557,13 @@
           - SIZE (Big)
     paintings:
       - id: hi_solved_painting3
+        display_name: Cellar Replica Painting
         orientation: south
       - id: hi_solved_painting2
+        display_name: Cellar Painting
         orientation: south
       - id: east_afar
+        display_name: Seasons Area Painting
         orientation: north
   Orange Tower Sixth Floor:
     entrances:
@@ -2543,25 +2575,35 @@
         painting: True
     paintings:
       - id: arrows_painting_10
+        display_name: Back Left Painting
         orientation: east
-      - id: owl_painting_3
-        orientation: north
-      - id: clock_painting
-        orientation: west
       - id: scenery_painting_5d_2
+        display_name: Left Near Painting
         orientation: south
-      - id: symmetry_painting_b_7
-        orientation: north
       - id: panda_painting_2
+        display_name: Left Middle Painting
         orientation: south
-      - id: crown_painting2
-        orientation: north
       - id: colors_painting2
+        display_name: Left Far Painting
         orientation: south
-      - id: cherry_painting2
-        orientation: east
-      - id: hi_solved_painting
+      - id: clock_painting
+        display_name: Front Left Painting
         orientation: west
+      - id: hi_solved_painting
+        display_name: Front Right Painting
+        orientation: west
+      - id: crown_painting2
+        display_name: Right Far Painting
+        orientation: north
+      - id: owl_painting_3
+        display_name: Right Middle Painting
+        orientation: north
+      - id: symmetry_painting_b_7
+        display_name: Right Near Painting
+        orientation: north
+      - id: cherry_painting2
+        display_name: Back Right Painting
+        orientation: east
   Ending Area:
     entrances:
       Orange Tower Sixth Floor:
@@ -2657,6 +2699,7 @@
             panel: MASTERY
     paintings:
       - id: map_painting2
+        display_name: Painting
         orientation: north
         enter_only: True # otherwise you might just skip the whole game!
         req_blocked_when_no_doors: True # owl hallway in vanilla doors
@@ -2752,6 +2795,7 @@
         non_counting: True
     paintings:
       - id: arrows_painting_11
+        display_name: Painting
         orientation: east
         req_blocked_when_no_doors: True # owl hallway in vanilla doors
   Courtyard:
@@ -2814,6 +2858,7 @@
             panel: GREEN
     paintings:
       - id: flower_painting_7
+        display_name: Courtyard Painting
         orientation: north
   Yellow Backside Area:
     entrances:
@@ -2835,6 +2880,7 @@
           door: Nines
     paintings:
       - id: blueman_painting
+        display_name: Near Nine Painting
         orientation: east
   First Second Third Fourth:
     # We are separating this door + its panels into its own room because they
@@ -3170,6 +3216,7 @@
         achievement: The Colorful
     paintings:
       - id: arrows_painting_12
+        display_name: Painting
         orientation: north
     progression:
       Progressive Colorful:
@@ -3293,13 +3340,17 @@
           - STRAYS
     paintings:
       - id: arrows_painting_8
+        display_name: Near Maze Painting
         orientation: south
       - id: maze_painting_2
+        display_name: Maze Side Middle Painting
         orientation: north
       - id: owl_painting_2
+        display_name: Orange Side Middle Painting
         orientation: south
         required_when_no_doors: True
       - id: clock_painting_4
+        display_name: Near Orange Painting
         orientation: north
   Outside The Initiated:
     entrances:
@@ -3487,8 +3538,10 @@
           - OXEN
     paintings:
       - id: clock_painting_5
+        display_name: Brown Puzzles Painting
         orientation: east
       - id: smile_painting_1
+        display_name: Near Eight Painting
         orientation: north
     sunwarps:
       - dots: 3
@@ -3843,6 +3896,7 @@
         panels:
           - BEGIN
       Lilac Entrance:
+        id: Rock Room Doors/Door_1
         event: True
         panels:
           - room: The Steady (Rose)
@@ -3863,8 +3917,10 @@
           - BEGIN
     paintings:
       - id: pencil_painting2
+        display_name: Near Bold Painting
         orientation: west
       - id: north_missing2
+        display_name: Directions Area Painting
         orientation: north
   The Bold:
     entrances:
@@ -3986,6 +4042,7 @@
       Starting Room:
         door: Painting Shortcut
         painting: True
+      Roof: True # through ceiling of sunwarp
     panels:
       HOLLOW:
         id: Hallway Room/Panel_hollow_hollow
@@ -4186,12 +4243,14 @@
             panel: FOUR
     paintings:
       - id: maze_painting_3
+        display_name: Near Four Painting
         enter_only: True
         orientation: north
         move: True
         required_door:
           door: Green Painting
       - id: blueman_painting_2
+        display_name: Near Undeterred Painting
         orientation: east
     sunwarps:
       - dots: 4
@@ -4416,6 +4475,10 @@
             panel: SEVEN (1)
           - room: Outside The Initiated
             panel: SEVEN (2)
+      First Eight:
+        event: True
+        panels:
+          - EIGHT
       Nines:
         id:
           - Count Up Room Area Doors/Door_nine_hider
@@ -4554,10 +4617,11 @@
             panel: NINE
     paintings:
       - id: smile_painting_5
+        display_name: Near Eight Painting
         enter_only: True
         orientation: east
         required_door:
-          door: Eights
+          door: First Eight
     progression:
       Progressive Number Hunt:
         panel_doors:
@@ -4739,10 +4803,13 @@
           - LEARN
     paintings:
       - id: smile_painting_7
+        display_name: Near Turn/Return Painting
         orientation: south
       - id: flower_painting_4
+        display_name: Back Area Right Painting
         orientation: south
       - id: pencil_painting3
+        display_name: Back Area Left Painting
         enter_only: True
         orientation: east
         move: True
@@ -4750,8 +4817,10 @@
           room: Number Hunt
           door: First Six
       - id: boxes_painting
+        display_name: Near Directions Painting
         orientation: south
       - id: cherry_painting
+        display_name: Alcove Painting
         orientation: east
     sunwarps:
       - dots: 6
@@ -4845,8 +4914,10 @@
           - GREEN
     paintings:
       - id: arrows_painting_7
+        display_name: Near Sunwarp Painting
         orientation: east
       - id: fruitbowl_painting3
+        display_name: Hidden Painting
         orientation: west
         enter_only: True
         required_door:
@@ -4885,6 +4956,7 @@
         tag: forbid
     paintings:
       - id: colors_painting
+        display_name: Painting
         orientation: south
   The Bearer:
     entrances:
@@ -4893,10 +4965,16 @@
       Outside The Initiated:
         room: Art Gallery
         door: Exit
-      The Bearer (East): True
-      The Bearer (North): True
-      The Bearer (South): True
-      The Bearer (West): True
+      The Bearer (East):
+        static_painting: True
+      The Bearer (North):
+        static_painting: True
+      The Bearer (South):
+        static_painting: True
+      The Bearer (West):
+        - static_painting: True
+        - room: The Bearer (West)
+          door: Shortcut To Start
       Roof: True
     panels:
       Achievement:
@@ -4956,9 +5034,8 @@
           - red
           - yellow
         tag: mid red yellow
-        required_panel:
-          room: The Bearer (East)
-          panel: PEACE
+        required_door:
+          door: Part Blocker
       HEART:
         id: Cross Room/Panel_heart_tar
         colors:
@@ -4977,9 +5054,16 @@
         panels:
           - FARTHER
       East Entrance:
+        id: Cross Room Doors/Door_1
         event: True
         panels:
           - HEART
+      Part Blocker:
+        id: Cross Room Doors/Door_2
+        event: True
+        panels:
+          - room: The Bearer (East)
+            panel: PEACE
     panel_doors:
       FARTHER:
         panel_group: Backside Entrance Panels
@@ -4990,7 +5074,8 @@
           - MIDDLE
   The Bearer (East):
     entrances:
-      Cross Tower (East): True
+      Cross Tower (East):
+        static_painting: True
       Bearer Side Area:
         door: Side Area Access
       Roof: True
@@ -5010,18 +5095,21 @@
         tag: mid red yellow
     doors:
       North Entrance:
+        id: Cross Room Doors/Door_3
         event: True
         panels:
           - room: The Bearer
             panel: PART
       Side Area Access:
+        id: Cross Room Doors/Door_east_inner2
         event: True
         panels:
           - room: The Bearer (North)
             panel: SPACE
   The Bearer (North):
     entrances:
-      Cross Tower (East): True
+      Cross Tower (North):
+        static_painting: True
       Roof: True
     panels:
       SILENT (1):
@@ -5030,18 +5118,16 @@
           - red
           - yellow
         tag: mid red yellow
-        required_panel:
-          room: The Bearer (West)
-          panel: SMILE
+        required_door:
+          door: Silent Blocker
       SILENT (2):
         id: Cross Room/Panel_silent_list_2
         colors:
           - red
           - yellow
         tag: mid yellow red
-        required_panel:
-          room: The Bearer (West)
-          panel: SMILE
+        required_door:
+          door: Silent Blocker
       SPACE:
         id: Cross Room/Panel_space_cape
         colors:
@@ -5054,18 +5140,31 @@
           - red
           - yellow
         tag: mid red yellow
-        required_panel:
-          room: The Bearer (West)
-          panel: SNOW
+        required_door:
+          door: Warts Blocker
     doors:
       South Entrance:
+        id: Cross Room Doors/Door_4
         event: True
         panels:
           - room: Bearer Side Area
             panel: POTS
+      Silent Blocker:
+        id: Cross Room Doors/Door_north_inner2
+        event: True
+        panels:
+          - room: The Bearer (West)
+            panel: SMILE
+      Warts Blocker:
+        id: Cross Room Doors/Door_6
+        event: True
+        panels:
+          - room: The Bearer (West)
+            panel: SNOW
   The Bearer (South):
     entrances:
-      Cross Tower (North): True
+      Cross Tower (South):
+        static_painting: True
       Bearer Side Area:
         door: Side Area Shortcut
       Roof: True
@@ -5089,17 +5188,26 @@
           - red
           - yellow
         tag: mid red yellow
-        required_panel:
-          panel: TENT
+        required_door:
+          door: Bowl Blocker
     doors:
       Side Area Shortcut:
+        id: Cross Room Doors/Door_south_inner2
         event: True
         panels:
           - room: The Bearer (North)
             panel: SILENT (1)
+      Bowl Blocker:
+        id: Cross Room Doors/Door_7
+        event: True
+        panels:
+          - TENT
   The Bearer (West):
     entrances:
-      Cross Tower (West): True
+      Cross Tower (West):
+        static_painting: True
+      The Bearer:
+        door: Shortcut To Start
       Bearer Side Area:
         door: Side Area Shortcut
       Roof: True
@@ -5110,9 +5218,8 @@
           - red
           - yellow
         tag: mid yellow red
-        required_panel:
-          room: The Bearer (North)
-          panel: WARTS
+        required_door:
+          door: Smile Blocker
       SNOW:
         id: Cross Room/Panel_snow_won
         colors:
@@ -5121,6 +5228,7 @@
         tag: mid red yellow
     doors:
       Side Area Shortcut:
+        id: Cross Room Doors/Door_end_2
         event: True
         panels:
           - room: Cross Tower (East)
@@ -5131,6 +5239,24 @@
             panel: FIRE
           - room: Cross Tower (West)
             panel: DIAMONDS
+      Shortcut To Start:
+        id: Cross Room Doors/Door_end
+        event: True
+        panels:
+          - room: Cross Tower (East)
+            panel: WINTER
+          - room: Cross Tower (North)
+            panel: NORTH
+          - room: Cross Tower (South)
+            panel: FIRE
+          - room: Cross Tower (West)
+            panel: DIAMONDS
+      Smile Blocker:
+        id: Cross Room Doors/Door_west_inner2
+        event: True
+        panels:
+          - room: The Bearer (North)
+            panel: WARTS
   Bearer Side Area:
     entrances:
       The Bearer (East):
@@ -5163,6 +5289,7 @@
         panels:
           - SHORTCUT
       West Entrance:
+        id: Cross Room Doors/Door_5
         event: True
         panels:
           - room: The Bearer (South)
@@ -5172,21 +5299,29 @@
       The Bearer:
         room: The Bearer
         door: East Entrance
+        static_painting: True
       Roof: True
     panels:
       WINTER:
         id: Cross Room/Panel_winter_winter
         colors: blue
         tag: forbid
-        required_panel:
-          room: The Bearer (North)
-          panel: SPACE
+        required_door:
+          door: Winter Blocker
         required_room: Orange Tower Fifth Floor
+    doors:
+      Winter Blocker:
+        id: Cross Room Doors/Door_east_inner
+        event: True
+        panels:
+          - room: The Bearer (North)
+            panel: SPACE
   Cross Tower (North):
     entrances:
       The Bearer (East):
         room: The Bearer (East)
         door: North Entrance
+        static_painting: True
       Roof: True
     panels:
       NORTH:
@@ -5194,51 +5329,71 @@
         colors: blue
         tag: forbid
         required_panel:
-          - room: The Bearer (West)
-            panel: SMILE
           - room: Outside The Bold
             panel: SOUND
           - room: Outside The Bold
             panel: YEAST
           - room: Outside The Bold
             panel: WET
+        required_door:
+          door: North Blocker
+    doors:
+      North Blocker:
+        id: Cross Room Doors/Door_north_inner
+        event: True
+        panels:
+          - room: The Bearer (West)
+            panel: SMILE
   Cross Tower (South):
     entrances: # No roof access
       The Bearer (North):
         room: The Bearer (North)
         door: South Entrance
+        static_painting: True
     panels:
       FIRE:
         id: Cross Room/Panel_fire_fire
         colors: blue
         tag: forbid
-        required_panel:
-          room: The Bearer (North)
-          panel: SILENT (1)
+        required_door:
+          door: Fire Blocker
         required_room: Elements Area
+    doors:
+      Fire Blocker:
+        id: Cross Room Doors/Door_south_inner
+        event: True
+        panels:
+          - room: The Bearer (North)
+            panel: SILENT (1)
   Cross Tower (West):
     entrances:
       Bearer Side Area:
         room: Bearer Side Area
         door: West Entrance
+        static_painting: True
       Roof: True
     panels:
       DIAMONDS:
         id: Cross Room/Panel_diamonds_diamonds
         colors: blue
         tag: forbid
-        required_panel:
-          room: The Bearer (North)
-          panel: WARTS
+        required_door:
+          door: Diamonds Blocker
         required_room: Suits Area
+    doors:
+      Diamonds Blocker:
+        id: Cross Room Doors/Door_west_inner
+        event: True
+        panels:
+          - room: The Bearer (North)
+            panel: WARTS
   The Steady (Rose):
     entrances:
       Outside The Bold:
         room: Outside The Bold
         door: Steady Entrance
       The Steady (Lilac):
-        room: The Steady
-        door: Reveal
+        door: Lilac Exit
       The Steady (Ruby):
         door: Forward Exit
       The Steady (Carnation):
@@ -5250,22 +5405,29 @@
         tag: topblack
     doors:
       Forward Exit:
+        id: Rock Room Doors/Door_6
         event: True
         panels:
           - SOAR
       Right Exit:
+        id: Rock Room Doors/Door_vert_2
         event: True
         panels:
           - room: The Steady (Lilac)
             panel: LIE LACK
+      Lilac Exit:
+        id: Rock Room Doors/Door_vert_1
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Ruby):
     entrances:
       The Steady (Rose):
         room: The Steady (Rose)
         door: Forward Exit
       The Steady (Amethyst):
-        room: The Steady
-        door: Reveal
+        door: Amethyst Exit
       The Steady (Cherry):
         door: Forward Exit
       The Steady (Amber):
@@ -5277,26 +5439,32 @@
         tag: midyellow
     doors:
       Forward Exit:
+        id: Rock Room Doors/Door_12
         event: True
         panels:
           - room: The Steady (Lime)
             panel: LIMELIGHT
       Right Exit:
+        id: Rock Room Doors/Door_vert_7
         event: True
         panels:
           - room: The Steady (Carnation)
             panel: INCARNATION
+      Amethyst Exit:
+        id: Rock Room Doors/Door_vert_6
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Carnation):
     entrances:
       The Steady (Rose):
         room: The Steady (Rose)
         door: Right Exit
       Outside The Bold:
-        room: The Steady
-        door: Reveal
+        door: Outside Exit
       The Steady (Amber):
-        room: The Steady
-        door: Reveal
+        door: Amber Exit
       The Steady (Sunflower):
         door: Right Exit
     panels:
@@ -5306,10 +5474,23 @@
         tag: midred
     doors:
       Right Exit:
+        id: Rock Room Doors/Door_vert_3
         event: True
         panels:
           - room: The Steady (Amethyst)
             panel: PACIFIST
+      Outside Exit:
+        id: Rock Room Doors/Door_3
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
+      Amber Exit:
+        id: Rock Room Doors/Door_7
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Sunflower):
     entrances:
       The Steady (Carnation):
@@ -5325,17 +5506,16 @@
         tag: midblue
     doors:
       Back Exit:
+        id: Rock Room Doors/Door_4
         event: True
         panels:
           - SUN
   The Steady (Plum):
     entrances:
       The Steady (Amethyst):
-        room: The Steady
-        door: Reveal
+        door: Amethyst Exit
       The Steady (Blueberry):
-        room: The Steady
-        door: Reveal
+        door: Blueberry Exit
       The Steady (Cherry):
         room: The Steady (Cherry)
         door: Left Exit
@@ -5344,13 +5524,25 @@
         id: Rock Room/Panel_lump_plum
         colors: yellow
         tag: midyellow
+    doors:
+      Amethyst Exit:
+        id: Rock Room Doors/Door_11
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
+      Blueberry Exit:
+        id: Rock Room Doors/Door_vert_10
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Lime):
     entrances:
       The Steady (Sunflower):
         warp: True
       The Steady (Emerald):
-        room: The Steady
-        door: Reveal
+        door: Emerald Exit
       The Steady (Blueberry):
         door: Right Exit
     panels:
@@ -5360,20 +5552,27 @@
         tag: midred
     doors:
       Right Exit:
+        id: Rock Room Doors/Door_vert_9
         event: True
         panels:
           - room: The Steady (Amber)
             panel: ANTECHAMBER
+      Emerald Exit:
+        id: Rock Room Doors/Door_9
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
     paintings:
       - id: pencil_painting5
+        display_name: Left Painting
         orientation: south
   The Steady (Lemon):
     entrances:
       The Steady (Emerald):
         warp: True
       The Steady (Orange):
-        room: The Steady
-        door: Reveal
+        door: Orange Exit
       The Steady (Topaz):
         door: Back Exit
     panels:
@@ -5383,11 +5582,19 @@
         tag: midyellow
     doors:
       Back Exit:
+        id: Rock Room Doors/Door_14
         event: True
         panels:
           - MELON
+      Orange Exit:
+        id: Rock Room Doors/Door_vert_13
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
     paintings:
       - id: pencil_painting4
+        display_name: Right Painting
         orientation: south
   The Steady (Topaz):
     entrances:
@@ -5395,8 +5602,7 @@
         room: The Steady (Lemon)
         door: Back Exit
       The Steady (Amber):
-        room: The Steady
-        door: Reveal
+        door: Amber Exit
       The Steady (Sunflower):
         door: Back Exit
     panels:
@@ -5413,17 +5619,23 @@
           door: Mastery
     doors:
       Back Exit:
+        id: Rock Room Doors/Door_8
         event: True
         panels:
           - TOP
+      Amber Exit:
+        id: Rock Room Doors/Door_vert_8
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Orange):
     entrances:
       The Steady (Cherry):
-        room: The Steady
-        door: Reveal
+        door: Cherry Exit
       The Steady (Lemon):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Lemon)
+        door: Orange Exit
       The Steady (Amber):
         room: The Steady (Amber)
         door: Forward Exit
@@ -5432,13 +5644,19 @@
         id: Rock Room/Panel_blue_orange
         colors: black
         tag: botblack
+    doors:
+      Cherry Exit:
+        id: Rock Room Doors/Door_vert_12
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Sapphire):
     entrances:
       The Steady (Emerald):
         door: Left Exit
       The Steady (Blueberry):
-        room: The Steady
-        door: Reveal
+        door: Blueberry Exit
       The Steady (Amethyst):
         room: The Steady (Amethyst)
         door: Left Exit
@@ -5449,23 +5667,30 @@
         tag: midblue
     doors:
       Left Exit:
+        id: Rock Room Doors/Door_vert_4
         event: True
         panels:
           - room: The Steady (Plum)
             panel: LUMP
           - room: The Steady (Orange)
             panel: BLUE
+      Blueberry Exit:
+        id: Rock Room Doors/Door_10
+        event: True
+        panels:
+          - room: The Steady
+            panel: Achievement
   The Steady (Blueberry):
     entrances:
       The Steady (Lime):
         room: The Steady (Lime)
         door: Right Exit
       The Steady (Sapphire):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Sapphire)
+        door: Blueberry Exit
       The Steady (Plum):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Plum)
+        door: Blueberry Exit
     panels:
       BLUE:
         id: Rock Room/Panel_blue_blueberry
@@ -5477,13 +5702,13 @@
         room: The Steady (Ruby)
         door: Right Exit
       The Steady (Carnation):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Carnation)
+        door: Amber Exit
       The Steady (Orange):
         door: Forward Exit
       The Steady (Topaz):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Topaz)
+        door: Amber Exit
     panels:
       ANTECHAMBER:
         id: Rock Room/Panel_antechamber_amber
@@ -5491,6 +5716,7 @@
         tag: midred
     doors:
       Forward Exit:
+        id: Rock Room Doors/Door_13
         event: True
         panels:
           - room: The Steady (Blueberry)
@@ -5501,8 +5727,8 @@
         room: The Steady (Sapphire)
         door: Left Exit
       The Steady (Lime):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Lime)
+        door: Emerald Exit
     panels:
       HERALD:
         id: Rock Room/Panel_herald_emerald
@@ -5516,11 +5742,11 @@
       The Steady (Sapphire):
         door: Left Exit
       The Steady (Plum):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Plum)
+        door: Amethyst Exit
       The Steady (Ruby):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Ruby)
+        door: Amethyst Exit
     panels:
       PACIFIST:
         id: Rock Room/Panel_thistle_amethyst
@@ -5528,6 +5754,7 @@
         tag: toppurp
     doors:
       Left Exit:
+        id: Rock Room Doors/Door_vert_5
         event: True
         panels:
           - room: The Steady (Sunflower)
@@ -5540,14 +5767,15 @@
       The Steady (Amethyst):
         door: Forward Exit
       The Steady (Rose):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Rose)
+        door: Lilac Exit
     panels:
       LIE LACK:
         id: Rock Room/Panel_lielack_lilac
         tag: topwhite
     doors:
       Forward Exit:
+        id: Rock Room Doors/Door_5
         event: True
         panels:
           - room: The Steady (Ruby)
@@ -5557,8 +5785,8 @@
       The Steady (Plum):
         door: Left Exit
       The Steady (Orange):
-        room: The Steady
-        door: Reveal
+        room: The Steady (Orange)
+        door: Cherry Exit
       The Steady (Ruby):
         room: The Steady (Ruby)
         door: Forward Exit
@@ -5569,6 +5797,7 @@
         tag: topblue
     doors:
       Left Exit:
+        id: Rock Room Doors/Door_vert_11
         event: True
         panels:
           - room: The Steady (Sapphire)
@@ -5617,11 +5846,6 @@
         tag: forbid
         check: True
         achievement: The Steady
-    doors:
-      Reveal:
-        event: True
-        panels:
-          - Achievement
   Knight Night (Outer Ring):
     entrances:
       Hidden Room:
@@ -6009,6 +6233,7 @@
             panel: NIGHT
     paintings:
       - id: smile_painting_9
+        display_name: Smiley Painting
         orientation: north
         exit_only: True
   The Artistic (Panda):
@@ -6121,6 +6346,7 @@
             panel: BOWELS
     paintings:
       - id: panda_painting_3
+        display_name: Panda Painting
         exit_only: True
         orientation: south
         required_when_no_doors: True
@@ -6232,6 +6458,7 @@
             panel: THING
     paintings:
       - id: boxes_painting2
+        display_name: Lattice Painting
         orientation: south
         exit_only: True
         required_when_no_doors: True
@@ -6341,6 +6568,7 @@
             panel: ROOT
     paintings:
       - id: cherry_painting3
+        display_name: Apple Painting
         orientation: north
         exit_only: True
         required_when_no_doors: True
@@ -6487,8 +6715,10 @@
           - NEAR
     paintings:
       - id: eye_painting_2
+        display_name: Near Pillar Painting
         orientation: west
       - id: smile_painting_2
+        display_name: Near Window Painting
         orientation: north
   Far Window:
     entrances:
@@ -6509,6 +6739,7 @@
         door: Exit
     paintings:
       - id: arrows_painting_5
+        display_name: Lobby Painting
         orientation: east
   Outside The Wondrous:
     entrances:
@@ -6559,9 +6790,11 @@
             panel: SHRINK
     paintings:
       - id: symmetry_painting_a_1
+        display_name: Doorknob Upper Painting
         orientation: east
         exit_only: True
       - id: symmetry_painting_b_1
+        display_name: Doorknob Lower Painting
         orientation: south
   The Wondrous (Bookcase):
     entrances:
@@ -6573,6 +6806,7 @@
         tag: midblue
     paintings:
       - id: symmetry_painting_a_3
+        display_name: Bookcase Painting
         orientation: west
         exit_only: True
       - id: symmetry_painting_b_3
@@ -6587,6 +6821,7 @@
         tag: midyellow
     paintings:
       - id: symmetry_painting_a_5
+        display_name: Chandelier Painting
         orientation: east
       - id: symmetry_painting_b_5
         disable: True
@@ -6600,6 +6835,7 @@
         tag: botbrown
     paintings:
       - id: symmetry_painting_b_4
+        display_name: Window Painting
         orientation: north
         exit_only: True
       - id: symmetry_painting_a_4
@@ -6624,8 +6860,10 @@
         tag: midyellow
     paintings:
       - id: symmetry_painting_a_2
+        display_name: Table Lower Painting
         orientation: west
       - id: symmetry_painting_b_2
+        display_name: Table Upper Painting
         orientation: south
         exit_only: True
         required: True
@@ -6666,6 +6904,7 @@
           - Achievement
     paintings:
       - id: arrows_painting_9
+        display_name: Exit Painting
         enter_only: True
         orientation: south
         move: True
@@ -6673,9 +6912,11 @@
           door: Exit
         req_blocked_when_no_doors: True # the wondrous (table) in vanilla doors
       - id: symmetry_painting_a_6
+        display_name: Fireplace Upper Painting
         orientation: west
         exit_only: True
       - id: symmetry_painting_b_6
+        display_name: Fireplace Lower Painting
         orientation: north
         req_blocked_when_no_doors: True # the wondrous (table) in vanilla doors
   Arrow Garden:
@@ -6697,6 +6938,7 @@
         tag: midwhite
     paintings:
       - id: flower_painting_6
+        display_name: Painting
         orientation: south
   Hallway Room (1):
     entrances:
@@ -6755,6 +6997,7 @@
           - TOWER
     paintings:
       - id: panda_painting
+        display_name: Painting
         orientation: south
     progression:
       Progressive Hallway Room:
@@ -6942,6 +7185,7 @@
         tag: midwhite
     paintings:
       - id: south_afar
+        display_name: Painting
         orientation: south
   Outside The Wanderer:
     entrances:
@@ -7023,6 +7267,8 @@
     entrances:
       Orange Tower Third Floor:
         warp: True
+      Art Gallery (First Floor):
+        warp: True
       Art Gallery (Second Floor):
         warp: True
       Art Gallery (Third Floor):
@@ -7040,22 +7286,6 @@
         required_door:
           room: Number Hunt
           door: Eights
-      EON:
-        id: Painting Room/Panel_eon_one
-        colors: yellow
-        tag: midyellow
-      TRUSTWORTHY:
-        id: Painting Room/Panel_to_two
-        colors: red
-        tag: midred
-      FREE:
-        id: Painting Room/Panel_free_three
-        colors: purple
-        tag: midpurp
-      OUR:
-        id: Painting Room/Panel_our_four
-        colors: blue
-        tag: midblue
       ORDER:
         id: Painting Room/Panel_order_onepathmanyturns
         tag: forbid
@@ -7074,15 +7304,8 @@
           - scenery_painting_2c
         skip_location: True
         panels:
-          - EON
-      First Floor Puzzles:
-        skip_item: True
-        location_name: Art Gallery - First Floor Puzzles
-        panels:
-          - EON
-          - TRUSTWORTHY
-          - FREE
-          - OUR
+          - room: Art Gallery (First Floor)
+            panel: EON
       Third Floor:
         painting_id:
           - scenery_painting_3b
@@ -7120,16 +7343,21 @@
         panels:
           - ORDER
     paintings:
-      - id: smile_painting_3
-        orientation: west
       - id: flower_painting_2
+        display_name: Left Near Painting
         orientation: east
-      - id: scenery_painting_0a
-        orientation: north
       - id: map_painting
+        display_name: Left Far Painting
         orientation: east
       - id: fruitbowl_painting4
+        display_name: Center Front Painting
         orientation: south
+      - id: scenery_painting_0a
+        display_name: Center Back Painting
+        orientation: north
+      - id: smile_painting_3
+        display_name: Right Far Painting
+        orientation: west
     progression:
       Progressive Art Gallery:
         doors:
@@ -7137,11 +7365,42 @@
           - Third Floor
           - Fourth Floor
           - Fifth Floor
+  Art Gallery (First Floor):
+    entrances:
+      Art Gallery:
+        static_painting: True
+    panels:
+      EON:
+        id: Painting Room/Panel_eon_one
+        colors: yellow
+        tag: midyellow
+      TRUSTWORTHY:
+        id: Painting Room/Panel_to_two
+        colors: red
+        tag: midred
+      FREE:
+        id: Painting Room/Panel_free_three
+        colors: purple
+        tag: midpurp
+      OUR:
+        id: Painting Room/Panel_our_four
+        colors: blue
+        tag: midblue
+    doors:
+      Puzzles:
+        skip_item: True
+        location_name: Art Gallery - First Floor Puzzles
+        panels:
+          - EON
+          - TRUSTWORTHY
+          - FREE
+          - OUR
   Art Gallery (Second Floor):
     entrances:
       Art Gallery:
         room: Art Gallery
         door: Second Floor
+        static_painting: True
     panels:
       HOUSE:
         id: Painting Room/Panel_house_neighborhood
@@ -7173,6 +7432,7 @@
       Art Gallery:
         room: Art Gallery
         door: Third Floor
+        static_painting: True
     panels:
       AN:
         id: Painting Room/Panel_an_many
@@ -7204,6 +7464,7 @@
       Art Gallery:
         room: Art Gallery
         door: Fourth Floor
+        static_painting: True
     panels:
       URNS:
         id: Painting Room/Panel_urns_turns
@@ -7490,6 +7751,7 @@
             panel: WORD
     paintings:
       - id: arrows_painting_3
+        display_name: Circle Painting
         orientation: north
   Rhyme Room (Looped Square):
     entrances:
@@ -7672,6 +7934,7 @@
           - INNOVATIVE (Bottom)
     paintings:
       - id: arrows_painting_4
+        display_name: Target Painting
         orientation: north
   Room Room:
     # This is a bit of a weird room. You can't really get to it from the roof.
@@ -7941,8 +8204,10 @@
           - CAT
     paintings:
       - id: arrows_painting_2
+        display_name: Left Painting
         orientation: east
       - id: clock_painting_2
+        display_name: Right Painting
         orientation: east
         exit_only: True
         required: True
@@ -8019,6 +8284,7 @@
         tag: midbrown
     paintings:
       - id: clock_painting_3
+        display_name: Painting
         orientation: east
         req_blocked: True # outside the wise (with or without door shuffle)
   The Red:
@@ -8489,6 +8755,7 @@
           - OPTICS
     paintings:
       - id: hi_solved_painting4
+        display_name: Painting
         orientation: south
         req_blocked_when_no_doors: True # owl hallway in vanilla doors
   Challenge Room:
